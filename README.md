@@ -74,7 +74,7 @@ Copy, fill in your credential, run:
 
 ## Help
 
-- Questions and ideas: the [ideas board](https://mqtty.com/ideas/) or [support@mqtty.com](mailto:support@mqtty.com).
+- Questions and ideas: [support@mqtty.com](mailto:support@mqtty.com).
 - Found a mistake in these docs? Open an issue or a pull request.
 
 ## License
