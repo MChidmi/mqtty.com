@@ -23,6 +23,8 @@ mqtt.setServer("broker.mqtty.com", 8883);
 mqtt.connect("esp8266-hall", MQTT_USER, MQTT_PASS);
 ```
 
+**Quick test without a certificate.** Replace `net.setTrustAnchors(&rootCA);` with `net.setInsecure();`: no certificate and no clock needed. The connection is still encrypted, but the board no longer checks that it is talking to mqtty, so someone on the same network could pretend to be the broker and read its password. Use the certificate for a board that stays installed.
+
 ## Tips
 
 - **Memory**: TLS takes about 20 KB of RAM on an ESP8266. Keep other buffers small, and avoid `String` concatenation in the loop.

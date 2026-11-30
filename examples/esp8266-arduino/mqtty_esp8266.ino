@@ -28,7 +28,7 @@ void setup() {
   while (WiFi.status() != WL_CONNECTED) delay(500);
   configTime(0, 0, "pool.ntp.org");               // BearSSL checks certificate dates
   while (time(nullptr) < 1700000000) delay(200);
-  net.setTrustAnchors(&rootCA);
+  net.setTrustAnchors(&rootCA);   // or net.setInsecure(); for a quick test (no certificate, no clock), but no check it is really mqtty
   mqtt.setServer("broker.mqtty.com", 8883);
 }
 

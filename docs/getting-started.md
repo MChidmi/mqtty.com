@@ -37,18 +37,18 @@ Plain MQTT on port 1883 is not offered: your passwords and data always travel en
 From any computer with Mosquitto installed:
 
 ```sh
-mosquitto_pub -h broker.mqtty.com -p 8883 --capath /etc/ssl/certs \
+mosquitto_pub -h broker.mqtty.com -p 8883 --tls-use-os-certs \
   -u YOUR_USER -P YOUR_PASS -t home/kitchen/temp -m 21.4
 ```
 
 Open **Messages** in the dashboard: the message appears live, marked ▲. Subscribe from another terminal to see it delivered:
 
 ```sh
-mosquitto_sub -h broker.mqtty.com -p 8883 --capath /etc/ssl/certs \
+mosquitto_sub -h broker.mqtty.com -p 8883 --tls-use-os-certs \
   -u YOUR_USER -P YOUR_PASS -t 'home/#' -v
 ```
 
-On macOS with Homebrew, use `--cafile /etc/ssl/cert.pem` instead of `--capath /etc/ssl/certs`.
+`--tls-use-os-certs` uses the certificates your computer already trusts, so there is no certificate to download. It needs Mosquitto 2.0 or newer; on an older one use `--capath /etc/ssl/certs` (Linux) or `--cafile /etc/ssl/cert.pem` (macOS).
 
 ## 5. Next steps
 

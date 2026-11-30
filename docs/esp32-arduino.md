@@ -14,13 +14,15 @@ The full sketch is in [`examples/esp32-arduino`](../examples/esp32-arduino/mqtty
 
 Port 8883 is MQTT over TLS. The ESP32 must trust the broker's certificate authority: mqtty uses Let's Encrypt and serves a chain that validates against **ISRG Root X1** on its MQTT ports. Download [isrgrootx1.pem](https://letsencrypt.org/certs/isrgrootx1.pem) and paste it into the sketch. It is valid until 2035.
 
+**Quick test without a certificate.** Replace `net.setCACert(ROOT_CA);` with `net.setInsecure();` and leave out `ROOT_CA`. The connection is still encrypted, but the board no longer checks that it is talking to mqtty, so someone on the same network could pretend to be the broker and read its password. Fine for a first try on your own Wi-Fi; use the certificate for a board that stays installed.
+
 ## The essentials
 
 ```cpp
 WiFiClientSecure net;
 PubSubClient mqtt(net);
 
-net.setCACert(ROOT_CA);                       // ISRG Root X1
+net.setCACert(ROOT_CA);                       // ISRG Root X1 (or net.setInsecure(); for a quick test)
 mqtt.setServer("broker.mqtty.com", 8883);
 mqtt.connect("esp32-kitchen", MQTT_USER, MQTT_PASS);   // a fixed, unique client ID
 mqtt.publish("home/kitchen/temp", "21.4");

@@ -55,7 +55,7 @@ void setup() {
   pinMode(LED_PIN, OUTPUT);
   WiFi.begin(WIFI_SSID, WIFI_PASS);
   while (WiFi.status() != WL_CONNECTED) delay(500);
-  net.setCACert(ROOT_CA);
+  net.setCACert(ROOT_CA);   // or net.setInsecure(); for a quick test: encrypted, but no check it is really mqtty
   mqtt.setServer(MQTT_HOST, MQTT_PORT);
   mqtt.setCallback(onMessage);
 }

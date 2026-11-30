@@ -33,11 +33,11 @@ Current limits: [mqtty.com](https://mqtty.com).
 Try it from a computer with Mosquitto:
 
 ```sh
-mosquitto_sub -h broker.mqtty.com -p 8883 --capath /etc/ssl/certs -u USER -P PASS -t 'home/#' -v
-mosquitto_pub -h broker.mqtty.com -p 8883 --capath /etc/ssl/certs -u USER -P PASS -t home/kitchen/temp -m 21.4
+mosquitto_sub -h broker.mqtty.com -p 8883 --tls-use-os-certs -u USER -P PASS -t 'home/#' -v
+mosquitto_pub -h broker.mqtty.com -p 8883 --tls-use-os-certs -u USER -P PASS -t home/kitchen/temp -m 21.4
 ```
 
-The message shows up live in your dashboard under **Messages**.
+`--tls-use-os-certs` uses the certificates your computer already trusts (Mosquitto 2.0 or newer), so there is nothing to download. The message shows up live in your dashboard under **Messages**.
 
 ## Documentation
 
@@ -75,6 +75,7 @@ Copy, fill in your credential, run:
 ## Help
 
 - Questions and ideas: [support@mqtty.com](mailto:support@mqtty.com).
+- Follow mqtty: [Instagram @mqttycom](https://www.instagram.com/mqttycom/) and [X @mqttycom](https://x.com/mqttycom).
 - Found a mistake in these docs? Open an issue or a pull request.
 
 ## License
