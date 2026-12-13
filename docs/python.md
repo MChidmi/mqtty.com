@@ -4,7 +4,7 @@
 pip install paho-mqtt
 ```
 
-The scripts are in [`examples/python`](../examples/python).
+Scripts: [`examples/python`](../examples/python).
 
 ## Publish
 
@@ -39,9 +39,7 @@ c.connect("broker.mqtty.com", 8883)
 c.loop_forever()
 ```
 
-Subscribing in `on_connect` means the subscription comes back after every reconnect.
-
-paho-mqtt 1.x has no `CallbackAPIVersion`: use `mqtt.Client(client_id="pi-logger")` and the older callback signatures.
+Subscribe in `on_connect` so it survives reconnects; a fixed `client_id` keeps a [persistent session](troubleshooting.md#messages-dont-arrive). paho-mqtt 1.x: drop `CallbackAPIVersion` and use the old callback signatures.
 
 ## Over WebSockets
 

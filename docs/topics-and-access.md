@@ -1,38 +1,34 @@
 # Topics, access and retained messages
 
-## Topics are private to your account
+## Private topic space
 
-Each account has its own topic space. `home/kitchen/temp` in your account is not the same topic as `home/kitchen/temp` in anyone else's, and nobody outside your account can read or write yours. You don't need a prefix with your username.
-
-## Designing topics
-
-- Go from general to specific: `home/kitchen/temp`, `home/kitchen/led`, `garden/soil/moisture`.
-- Keep one value per topic, as plain text (`21.4`, `on`), or JSON when values belong together.
-- Use a separate topic for commands and for the state they cause: `home/kitchen/led` (command) and `home/kitchen/led/state` (state, retained).
-- Avoid spaces, and don't start topics with `$`.
+Each account has its own topic namespace. `home/kitchen/temp` in your account is invisible to every other account. No username prefix.
 
 ## Wildcards
 
-- `+` matches one level: `home/+/temp` gets the temperature of every room.
-- `#` matches everything below: `home/#`.
-
-Wildcards are for subscribing. Publishing always names one topic.
+`+` matches one level (`home/+/temp`), `#` everything below (`home/#`). Subscribe only.
 
 ## Credential access
 
 | Access | Publish | Subscribe |
 |---|---|---|
 | Only its own topics (prefix `home/kitchen`) | `home/kitchen` and below | `home/kitchen` and below |
-| Its own topics, and read everything | its prefix | all your topics |
-| Read only | nothing | all your topics |
-| Full access | everything | everything |
+| Its own topics, and read everything | Its prefix | All your topics |
+| Read only | Nothing | All your topics |
+| Full access | Everything | Everything |
 
-A publish outside a credential's access is refused, and the dashboard shows it with ⊘ and the reason. A device that keeps publishing where it may not is cut off. A refused subscription only means the device receives nothing on that topic.
+A publish outside the credential's access is refused and listed in the dashboard with ⊘ and the reason. A device that keeps doing it is [cut off](https://mqtty.com/docs/rules/#disallowed-topics). A refused subscription just receives nothing.
 
 ## Retained messages
 
-A message published with the **retain** flag is kept as the topic's last value, and delivered at once to every new subscriber. Use it for states (`on`/`off`, last reading), not for events. Clear one by publishing an empty retained message to its topic, or from the dashboard under **Retained**.
+Standard MQTT retain: the last value per topic, delivered on subscribe. Use it for state, not events. Clear one with an empty retained publish ([command line](command-line.md)), or under **Retained** in the dashboard.
 
 ## Last will
 
-A device can register a **last will**: a message the broker publishes for it if it disconnects without saying goodbye, like `home/kitchen/status = offline`. Combine it with a retained `online` on connect, and everyone knows whether the device is alive.
+Supported. A common pattern: will `home/kitchen/status = offline`, plus a retained `online` on connect.
+
+## Conventions that work well
+
+- One value per topic (`21.4`, `on`), or JSON when values belong together.
+- Separate command and state: `home/kitchen/led` and `home/kitchen/led/state` (retained).
+- No spaces, no leading `$`.

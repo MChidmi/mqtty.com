@@ -1,8 +1,6 @@
 # MicroPython: ESP32 and Raspberry Pi Pico W
 
-Use `umqtt.simple` (install it with `mip`: `import mip; mip.install("umqtt.simple")`).
-
-The full script is in [`examples/micropython`](../examples/micropython/main.py).
+`umqtt.simple`, installed with `import mip; mip.install("umqtt.simple")`. Full script: [`examples/micropython`](../examples/micropython/main.py).
 
 ## MicroPython 1.23 and newer
 
@@ -41,4 +39,4 @@ while True:
 
 ## Checking the certificate
 
-`CERT_NONE` still encrypts, but doesn't verify who answers. To verify, load ISRG Root X1 (DER) with `ctx.load_verify_locations(cadata=...)` and set `ctx.verify_mode = ssl.CERT_REQUIRED`; the board's clock must be set (`ntptime.settime()`).
+`CERT_NONE` encrypts without verifying the broker (the [certificate](esp32-arduino.md#certificate) is ISRG Root X1). To verify: `ctx.load_verify_locations(cadata=...)` with ISRG Root X1 in DER, `ctx.verify_mode = ssl.CERT_REQUIRED`, and set the clock first (`ntptime.settime()`).

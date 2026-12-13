@@ -4,7 +4,7 @@
 npm install mqtt
 ```
 
-The examples are in [`examples/nodejs`](../examples/nodejs) and [`examples/browser`](../examples/browser).
+Examples: [`examples/nodejs`](../examples/nodejs) and [`examples/browser`](../examples/browser).
 
 ## Node.js, over TLS
 
@@ -39,6 +39,4 @@ client.on("message", (topic, payload) => console.log(topic, payload.toString()))
 </script>
 ```
 
-A password in a web page can be read by anyone who opens it. Give such a page its own **Read only** credential, or one limited to a prefix.
-
-To send from a page without MQTT, the [HTTP API](http-api.md) accepts requests from any web page.
+A password in a page is public: use a [**Read only** or prefix-limited credential](topics-and-access.md#credential-access). To send from a page without MQTT, the [HTTP API](http-api.md) allows any origin.

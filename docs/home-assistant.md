@@ -1,20 +1,20 @@
 # Home Assistant with mqtty
 
-Home Assistant connects to mqtty through its built-in **MQTT** integration. Your devices publish to mqtty from anywhere, and Home Assistant shows, records and automates them. No port forwarding, no broker add-on to maintain.
+The built-in **MQTT** integration, pointed at mqtty instead of a local Mosquitto add-on.
 
-## 1. A credential for Home Assistant
+## Integration
 
-In the [mqtty dashboard](https://mqtty.com/dashboard/), create a credential labelled `Home Assistant` with **Full access** (or **Read only** if it only displays data).
+**Settings → Devices & services → Add integration → MQTT**:
 
-## 2. Add the MQTT integration
+| Field | Value |
+|---|---|
+| Broker / port | `broker.mqtty.com` / `8883` |
+| Username / password | A [credential](getting-started.md#credentials) with [**Full access**](topics-and-access.md#credential-access) (or **Read only** for display only) |
+| Advanced → Broker certificate validation | **Auto** |
+| Advanced → Transport | **TCP** |
+| Advanced → Client ID | Fixed, like `home-assistant` |
 
-1. In Home Assistant: **Settings → Devices & services → Add integration → MQTT**.
-2. Broker: `broker.mqtty.com`, port `8883`, the username and password.
-3. Open **Advanced options**: set **Broker certificate validation** to **Auto**, and the transport to **TCP**. Give it a fixed client ID, like `home-assistant`.
-
-## 3. Sensors and switches
-
-In `configuration.yaml`:
+## Sensors and switches
 
 ```yaml
 mqtt:
@@ -31,12 +31,8 @@ mqtt:
       payload_off: "off"
 ```
 
-## MQTT discovery
+## Discovery
 
-Devices running ESPHome, Tasmota or Zigbee2MQTT can announce themselves with MQTT discovery (`homeassistant/...` topics). Give those devices a credential whose access covers both their own topics and the discovery topics (for example **Full access**), or their discovery messages are refused.
+ESPHome, Tasmota and Zigbee2MQTT publish to `homeassistant/…`. A credential limited to its own [prefix](topics-and-access.md#credential-access) gets those [refused](https://mqtty.com/docs/rules/#disallowed-topics): give such devices **Full access**. ESPHome also subscribes to `esphome/discover`; with a prefix-only credential set `discovery: false` under `mqtt:`.
 
-ESPHome also subscribes to `esphome/discover` by default. If its credential only allows its own prefix, set `discovery: false` under `mqtt:` in its YAML, or allow those topics.
-
-## Sending from Home Assistant without MQTT
-
-See the `rest_command` example in the [HTTP API guide](http-api.md).
+Sending over HTTPS instead: the `rest_command` example in the [HTTP API](http-api.md).
