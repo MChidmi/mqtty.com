@@ -1,4 +1,4 @@
-# Home Assistant + mqtty. Add the MQTT integration in the UI first (broker.mqtty.com, port 8883, TLS).
+# Home Assistant + MQTTY.com. Add the MQTT integration in the UI first (broker.mqtty.com, port 8883, TLS).
 # Docs: docs/home-assistant.md in the mqtty.com repository
 mqtt:
   sensor:
@@ -15,7 +15,7 @@ mqtt:
       payload_on: "on"
       payload_off: "off"
 
-# Send to mqtty over HTTP from an automation: service rest_command.mqtty_publish
+# Send to MQTTY.com over HTTP from an automation: service rest_command.mqtty_publish
 rest_command:
   mqtty_publish:
     url: "https://mqtty.com/api/v1/publish/{{ topic }}"

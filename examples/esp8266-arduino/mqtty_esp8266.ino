@@ -1,4 +1,4 @@
-// ESP8266 + mqtty over TLS (BearSSL). Docs: docs/esp8266-arduino.md in the mqtty.com repository
+// ESP8266 + MQTTY.com over TLS (BearSSL). Docs: docs/esp8266-arduino.md in the mqtty.com repository
 #include <ESP8266WiFi.h>
 #include <WiFiClientSecure.h>
 #include <PubSubClient.h>

@@ -1,5 +1,5 @@
 #!/bin/sh
-# The mqtty HTTP API with curl. Docs: docs/http-api.md in the mqtty.com repository
+# The MQTTY.com HTTP API with curl. Docs: docs/http-api.md in the mqtty.com repository
 TOKEN="mqh_YOUR_TOKEN"   # Dashboard → Credentials → HTTP tokens
 
 # POST, the token in a header

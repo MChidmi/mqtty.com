@@ -1,4 +1,4 @@
-"""Publish one message to mqtty. pip install paho-mqtt
+"""Publish one message to MQTTY.com. pip install paho-mqtt
 Docs: docs/python.md in the mqtty.com repository"""
 import os
 import paho.mqtt.client as mqtt

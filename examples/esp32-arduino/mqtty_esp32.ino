@@ -39,7 +39,7 @@ void onMessage(char* topic, byte* payload, unsigned int len) {
 void connectMqtt() {
   if (mqtt.connected() || millis() - lastTry < 5000) return;  // never reconnect in a tight loop
   lastTry = millis();
-  Serial.print("Connecting to mqtty... ");
+  Serial.print("Connecting to MQTTY.com... ");
   // A last will: if the board drops off, the broker publishes "offline" for it.
   if (mqtt.connect(CLIENT_ID, MQTT_USER, MQTT_PASS, "home/kitchen/status", 1, true, "offline")) {
     Serial.println("ok");

@@ -1,4 +1,4 @@
-# MicroPython (ESP32, Raspberry Pi Pico W) + mqtty over TLS.
+# MicroPython (ESP32, Raspberry Pi Pico W) + MQTTY.com over TLS.
 # Docs: docs/micropython.md in the mqtty.com repository
 # Install the client once: import mip; mip.install("umqtt.simple")
 import time, network, ssl

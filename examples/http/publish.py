@@ -1,4 +1,4 @@
-"""Publish over the mqtty HTTP API, no MQTT library needed. Python 3 standard library only.
+"""Publish over the MQTTY.com HTTP API, no MQTT library needed. Python 3 standard library only.
 Docs: docs/http-api.md in the mqtty.com repository"""
 import os
 import urllib.request

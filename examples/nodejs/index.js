@@ -1,4 +1,4 @@
-// Node.js + mqtty with MQTT.js. npm install mqtt; MQTTY_USER=... MQTTY_PASS=... node index.js
+// Node.js + MQTTY.com with MQTT.js. npm install mqtt; MQTTY_USER=... MQTTY_PASS=... node index.js
 // Docs: docs/javascript.md in the mqtty.com repository
 import mqtt from "mqtt";
 

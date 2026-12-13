@@ -1,4 +1,4 @@
-// ESP32: publish over the mqtty HTTP API, without an MQTT library.
+// ESP32: publish over the MQTTY.com HTTP API, without an MQTT library.
 // Docs: docs/http-api.md in the mqtty.com repository
 #include <WiFi.h>
 #include <WiFiClientSecure.h>
