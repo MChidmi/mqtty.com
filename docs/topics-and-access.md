@@ -25,7 +25,24 @@ Standard MQTT retain: the last value per topic, delivered on subscribe. Use it f
 
 ## Last will
 
-Supported. A common pattern: will `home/kitchen/status = offline`, plus a retained `online` on connect.
+A message the broker publishes for a device when it drops off without disconnecting (power cut, crash, lost Wi-Fi). Your dashboard and other devices then see it as offline.
+
+1. When connecting, give the broker the message to send: topic `home/kitchen/status`, message `offline`, retained.
+2. Once connected, publish `online` to the same topic, retained.
+3. Anything subscribed to `home/kitchen/status` always knows whether the device is up.
+
+ESP32 with PubSubClient:
+
+```cpp
+// If this device drops off, the broker publishes "offline"
+// to "home/kitchen/status" for it (retained).
+mqtt.connect("esp32-kitchen", MQTT_USER, MQTT_PASS,
+             "home/kitchen/status", 1, true, "offline");
+
+// Connected: publish "online" to the same topic (retained),
+// so new subscribers see it at once.
+mqtt.publish("home/kitchen/status", "online", true);
+```
 
 ## Conventions that work well
 

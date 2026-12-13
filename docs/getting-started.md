@@ -1,4 +1,4 @@
-# Getting started with mqtty
+# Getting started with MQTTY.com
 
 A hosted MQTT broker, TLS only. Sign in, create a credential, connect any MQTT 3.1, 3.1.1 or 5 client.
 

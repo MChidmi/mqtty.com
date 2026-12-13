@@ -1,7 +1,7 @@
 # FAQ
 
-**Is mqtty free?**
-Yes. There are no plans or tiers. Every account gets 10 connected devices, 20 messages a second per device and 16 KB per message. The current limits are on [mqtty.com](https://mqtty.com).
+**Is MQTTY.com free?**
+Yes. There are no plans or tiers. Every account gets 20 connected devices, 20 messages a second per device and 16 KB per message. The current limits are on [MQTTY.com](https://mqtty.com).
 
 **Which MQTT versions?**
 MQTT 3.1, 3.1.1 and 5.

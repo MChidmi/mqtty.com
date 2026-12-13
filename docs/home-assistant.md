@@ -1,6 +1,6 @@
-# Home Assistant with mqtty
+# Home Assistant with MQTTY.com
 
-The built-in **MQTT** integration, pointed at mqtty instead of a local Mosquitto add-on.
+The built-in **MQTT** integration, pointed at MQTTY.com instead of a local Mosquitto add-on.
 
 ## Integration
 

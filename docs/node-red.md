@@ -1,4 +1,4 @@
-# Node-RED with mqtty
+# Node-RED with MQTTY.com
 
 The standard **mqtt in** / **mqtt out** nodes. Broker configuration:
 

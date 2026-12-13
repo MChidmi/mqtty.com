@@ -1,4 +1,4 @@
-# Connect an ESP8266 to mqtty over TLS (Arduino)
+# Connect an ESP8266 to MQTTY.com over TLS (Arduino)
 
 BearSSL needs the root certificate **and the current time** before it will verify the broker. Full sketch: [`examples/esp8266-arduino`](../examples/esp8266-arduino/mqtty_esp8266.ino).
 

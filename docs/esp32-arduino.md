@@ -1,4 +1,4 @@
-# Connect an ESP32 to mqtty over TLS (Arduino)
+# Connect an ESP32 to MQTTY.com over TLS (Arduino)
 
 PubSubClient over `WiFiClientSecure` on port 8883. Full sketch: [`examples/esp32-arduino`](../examples/esp32-arduino/mqtty_esp32.ino).
 

@@ -1,10 +1,10 @@
 # mqtty: free hosted MQTT broker for IoT, ESP32 and Home Assistant
 
-**[mqtty.com](https://mqtty.com)** is a hosted MQTT broker with a live dashboard. Sign up, create a credential, and your ESP32, Raspberry Pi, Home Assistant or Node-RED can publish and subscribe over TLS in two minutes. No server to install, no credit card.
+**[MQTTY.com](https://mqtty.com)** is a hosted MQTT broker with a live dashboard. Sign up, create a credential, and your ESP32, Raspberry Pi, Home Assistant or Node-RED can publish and subscribe over TLS in two minutes. No server to install, no credit card.
 
-This repository holds the documentation and ready-to-run examples. The service itself runs at [mqtty.com](https://mqtty.com).
+This repository holds the documentation and ready-to-run examples. The service itself runs at [MQTTY.com](https://mqtty.com).
 
-## Why mqtty
+## Why MQTTY.com
 
 - **MQTT over TLS** on port 8883, **secure WebSockets** on port 8884 (path `/mqtt`). Works with firmware that pins ISRG Root X1 (Let's Encrypt).
 - **MQTT 3.1, 3.1.1 and 5**: any standard client works: PubSubClient, ESP-IDF, Tasmota, ESPHome, Home Assistant, Node-RED, MQTT.js, Paho, MQTTX, `mosquitto_pub`.
@@ -14,11 +14,11 @@ This repository holds the documentation and ready-to-run examples. The service i
 - **HTTP API** for devices and scripts that can't speak MQTT: one `POST` or `GET` publishes a message.
 - **Protection built in**: a flood guard, and alerts in your dashboard when a device misbehaves.
 
-Current limits: [mqtty.com](https://mqtty.com).
+Current limits: [MQTTY.com](https://mqtty.com).
 
 ## Quick start
 
-1. Sign in at [mqtty.com](https://mqtty.com) with Google or email.
+1. Sign in at [MQTTY.com](https://mqtty.com) with Google or email.
 2. In the [dashboard](https://mqtty.com/dashboard/), open **Credentials** and click **+ New credential**. Keep **Only its own topics** and type the start of its topics, for example `home/kitchen`.
 3. Connect with the username and password:
 
@@ -49,7 +49,7 @@ mosquitto_pub -h broker.mqtty.com -p 8883 --tls-use-os-certs -u USER -P PASS -t 
 | [MicroPython](docs/micropython.md) | ESP32 and Raspberry Pi Pico W with `umqtt.simple` |
 | [Python](docs/python.md) | paho-mqtt, publish and subscribe |
 | [Node.js and the browser](docs/javascript.md) | MQTT.js over TLS and WebSockets |
-| [Home Assistant](docs/home-assistant.md) | The MQTT integration with mqtty |
+| [Home Assistant](docs/home-assistant.md) | The MQTT integration with MQTTY.com |
 | [Node-RED](docs/node-red.md) | MQTT in and out nodes |
 | [Command line](docs/command-line.md) | mosquitto_pub, mosquitto_sub, MQTTX |
 | [HTTP API](docs/http-api.md) | Publish with `POST` or `GET`, tokens, ESP32 and curl |
